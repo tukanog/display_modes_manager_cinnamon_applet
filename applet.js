@@ -8,8 +8,8 @@ class MojAplet extends Applet.TextIconApplet {
 
         // Ustawienie ikony (z motywów systemowych) i tekstu na panelu
         this.set_applet_icon_name("xsi-display");
-        this.set_applet_label("Cześć!");
-        this.set_applet_tooltip("Kliknij mnie, aby uruchomić terminal");
+        this.set_applet_label("Test!");
+        this.set_applet_tooltip("Kliknij mnie, aby zobaczyć wiadomość w logu systemowym.");
     }
 
     // Reakcja na kliknięcie lewym przyciskiem myszy
