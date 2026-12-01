@@ -13,8 +13,8 @@ class MojAplet extends Applet.TextIconApplet {
     }
 
     // Reakcja na kliknięcie lewym przyciskiem myszy
-    on_applet_clicked(event) {
-        Util.spawnCommandLine("gnome-terminal")   
+    on_applet_clicked() {
+        global.log('Kliknięto aplet testowy') // alt + f2 > lg
     }
 }
 
