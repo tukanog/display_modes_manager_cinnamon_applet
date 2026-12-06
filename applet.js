@@ -7,10 +7,9 @@ class DisplaysManager extends Applet.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instanceId) {
         super(orientation, panelHeight, instanceId);
 
-        // Ustawienie ikony (z motywów systemowych) i tekstu na panelu
         this.set_applet_icon_name("xsi-display");
-        // this.set_applet_label("Test!");
-        this.set_applet_tooltip("Screen Options");
+        this.set_applet_tooltip("Displays Manager");
+
         this.menu = new Applet.AppletPopupMenu(this, orientation);
         const options = 
         [
@@ -19,7 +18,6 @@ class DisplaysManager extends Applet.TextIconApplet {
             {id: 3, label: "Extend screen"},
             {id: 4, label: "Secondary screen only"}
         ]
-
         for (const option of options) {
             const item = new PopupMenu.PopupMenuItem(option.label);
             this.menu.addMenuItem(item);
@@ -27,11 +25,12 @@ class DisplaysManager extends Applet.TextIconApplet {
                 global.log(`Chosen option: ${option.label}`); 
             });
         }
+
+        const xrandrOutput = Util.spawnCommandLineSync("xrandr --query");
+
     }
 
-    // Reakcja na kliknięcie lewym przyciskiem myszy
     on_applet_clicked() {
-        // global.log('Otworzono menu apletu');
         this.menu.toggle();
     }
 }
