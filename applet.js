@@ -3,12 +3,12 @@ const Util = imports.misc.util;
 const Main = imports.ui.main;
 const PopupMenu = imports.ui.popupMenu;
 
-class DisplaysManager extends Applet.TextIconApplet {
+class DisplayModesManager extends Applet.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instanceId) {
         super(orientation, panelHeight, instanceId);
 
         this.set_applet_icon_name("xsi-display");
-        this.set_applet_tooltip("Displays Manager");
+        this.set_applet_tooltip("Display Modes Manager");
 
         this.menu = new Applet.AppletPopupMenu(this, orientation);
         const options = 
@@ -36,5 +36,5 @@ class DisplaysManager extends Applet.TextIconApplet {
 }
 
 function main(metadata, orientation, panelHeight, instanceId) {
-    return new DisplaysManager(metadata, orientation, panelHeight, instanceId);
+    return new DisplayModesManager(metadata, orientation, panelHeight, instanceId);
 }
