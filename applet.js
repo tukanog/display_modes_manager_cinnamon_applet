@@ -28,7 +28,7 @@ class DisplayModesManager extends APPLET.TextIconApplet {
             {id: 1, label: "PC screen only"},
             {id: 2, label: "Duplicate screen"},
             {id: 3, label: "Extend screen"},
-            {id: 4, label: "Secondary screen only"}
+            {id: 4, label: "Additional screens only"}
         ];
 
         for (const OPTION of OPTIONS) {
@@ -57,6 +57,11 @@ class DisplayModesManager extends APPLET.TextIconApplet {
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
                             GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --same-as " + DISPLAYS_NAMES[0] + " --auto");
                         }
+                    });
+                    break;
+                case 4:
+                    item.connect("activate", () => {
+                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --off");
                     });
                     break;
             }
