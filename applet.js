@@ -33,7 +33,6 @@ class DisplaysManager extends Applet.TextIconApplet {
     on_applet_clicked() {
         // global.log('Otworzono menu apletu');
         this.menu.toggle();
-
     }
 }
 
