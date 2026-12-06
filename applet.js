@@ -2,6 +2,8 @@ const APPLET = imports.ui.applet;
 const UTIL = imports.misc.util;
 const MAIN = imports.ui.main;
 const POPUP_MENU = imports.ui.popupMenu;
+const GLIB = imports.gi.GLib;
+const BYTE_ARRAY = imports.byteArray;
 
 class DisplayModesManager extends APPLET.TextIconApplet {
     constructor(metadata, orientation, panelHeight, instanceId) {
@@ -12,8 +14,8 @@ class DisplayModesManager extends APPLET.TextIconApplet {
 
         this.menu = new APPLET.AppletPopupMenu(this, orientation);
         
-        const XRANDR_OUTPUT = UTIL.spawnCommandLineSync("xrandr --query");
-        const DISPLAYS_LIST = XRANDR_OUTPUT[1].split("\n").filter(line => line.includes(" connected"));
+        const XRANDR_OUTPUT = GLIB.spawn_command_line_sync("xrandr --query");
+        const DISPLAYS_LIST = BYTE_ARRAY.toString(XRANDR_OUTPUT[1]).split("\n").filter(line => line.includes(" connected"));
         let i = 0;
         const DISPLAYS_NAMES = [];
         DISPLAYS_LIST.forEach(display => {
@@ -35,25 +37,25 @@ class DisplayModesManager extends APPLET.TextIconApplet {
             switch (OPTION.id) {
                 case 1:
                     item.connect("activate", () => {
-                        UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
+                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
-                            UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[i] + " --off");
+                            GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --off");
                         }
                     });
                     break;
                 case 2:
                     item.connect("activate", () => {
-                        UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
+                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
-                            UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[i] + " --auto");
+                            GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --auto");
                         }
                     });
                     break;
                 case 3:
                     item.connect("activate", () => {
-                        UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
+                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
-                            UTIL.spawnCommandLine("xrandr --output " + DISPLAYS_NAMES[i] + " --same-as " + DISPLAYS_NAMES[0] + " --auto");
+                            GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --same-as " + DISPLAYS_NAMES[0] + " --auto");
                         }
                     });
                     break;
