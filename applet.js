@@ -12,7 +12,6 @@ class DisplayModesManager extends APPLET.TextIconApplet {
 
         this.menu = new APPLET.AppletPopupMenu(this, orientation);
         
-
         const XRANDR_OUTPUT = UTIL.spawnCommandLineSync("xrandr --query");
         const DISPLAYS_LIST = XRANDR_OUTPUT[1].split("\n").filter(line => line.includes(" connected"));
         let i = 0;
@@ -28,7 +27,8 @@ class DisplayModesManager extends APPLET.TextIconApplet {
             {id: 2, label: "Duplicate screen"},
             {id: 3, label: "Extend screen"},
             {id: 4, label: "Secondary screen only"}
-        ]
+        ];
+
         for (const OPTION of OPTIONS) {
             const item = new POPUP_MENU.PopupMenuItem(OPTION.label);
             this.menu.addMenuItem(item);
@@ -59,12 +59,12 @@ class DisplayModesManager extends APPLET.TextIconApplet {
                     break;
             }
         }
-        
-        if (DISPLAYS_NAMES.length > 1) {
-        
-        } else {
 
-        }
+        // if (DISPLAYS_NAMES.length > 1) {
+        
+        // } else {
+
+        // }
     }
      
     on_applet_clicked() {

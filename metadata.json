@@ -1,0 +1,6 @@
+{
+    "uuid": "display_modes_manager@tukanog",
+    "name": "Display Modes Manager",
+    "description": "An applet to manage display modes",
+    "icon": "cs-display"
+}
