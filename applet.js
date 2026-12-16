@@ -13,7 +13,11 @@ class DisplayModesManager extends APPLET.TextIconApplet {
         this.set_applet_tooltip("Display Modes Manager");
 
         this.menu = new APPLET.AppletPopupMenu(this, orientation);
-        
+    }
+     
+    on_applet_clicked() {
+        global.log('Otworzono aplet')
+        this.menu.removeAll()
         const XRANDR_OUTPUT = GLIB.spawn_command_line_sync("xrandr --query");
         const DISPLAYS_LIST = BYTE_ARRAY.toString(XRANDR_OUTPUT[1]).split("\n").filter(line => line.includes(" connected"));
         let i = 0;
@@ -34,8 +38,11 @@ class DisplayModesManager extends APPLET.TextIconApplet {
         for (const OPTION of OPTIONS) {
             const item = new POPUP_MENU.PopupMenuItem(OPTION.label);
             this.menu.addMenuItem(item);
+            if (DISPLAYS_NAMES.length <= 1 && OPTION.id >= 2) {
+                item.setSensitive(false)
+            }
             switch (OPTION.id) {
-                case 1:
+                case 1: // pc screen only
                     item.connect("activate", () => {
                         GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
@@ -43,15 +50,7 @@ class DisplayModesManager extends APPLET.TextIconApplet {
                         }
                     });
                     break;
-                case 2:
-                    item.connect("activate", () => {
-                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
-                        for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
-                            GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --auto");
-                        }
-                    });
-                    break;
-                case 3:
+                case 2: // duplicate
                     item.connect("activate", () => {
                         GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
                         for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
@@ -59,22 +58,28 @@ class DisplayModesManager extends APPLET.TextIconApplet {
                         }
                     });
                     break;
-                case 4:
+                case 3: // extend
                     item.connect("activate", () => {
+                        GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --auto --primary");
+                        for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
+                            GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --auto --right-of " + DISPLAYS_NAMES[i - 1]);
+                        }
+                    });
+                    break;
+                case 4: // additional screens only
+                    item.connect("activate", () => {
+                        for (let i = 1; i < DISPLAYS_NAMES.length; i++) {
+                            if (i === 1) {
+                                GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --auto --primary");      
+                            } else {
+                                GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[i] + " --auto");
+                            }
+                        }
                         GLIB.spawn_command_line_sync("xrandr --output " + DISPLAYS_NAMES[0] + " --off");
                     });
                     break;
             }
         }
-
-        // if (DISPLAYS_NAMES.length > 1) {
-        
-        // } else {
-
-        // }
-    }
-     
-    on_applet_clicked() {
         this.menu.toggle();
     }
 }
